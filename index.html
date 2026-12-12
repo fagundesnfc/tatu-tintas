@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatu Tintas | Loja de Tintas na Vila Progresso, Zona Leste de SP</title>
+<meta name="description" content="Tatu Tintas: loja de tintas na Vila Progresso, Zona Leste de São Paulo. Tintas para pintura automotiva, residencial e industrial. Fale no WhatsApp (11) 93409-6880.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Tatu Tintas | Loja de Tintas na Zona Leste de SP">
+<meta property="og:description" content="Pintura automotiva, residencial e industrial. Chame no WhatsApp: (11) 93409-6880.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#0d0d0d;
+    --branco:#ffffff;
+    --off:#f6f4ef;
+    --vermelho:#e32222;
+    --azul:#1d4fd8;
+    --amarelo:#ffc812;
+    --cinza:#5b5b5b;
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--preto);background:var(--off);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  h1,h2,h3{font-family:'Archivo Black',sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+
+  /* faixa de cores */
+  .faixa{display:flex;height:8px}
+  .faixa span{flex:1}
+  .faixa .v{background:var(--vermelho)} .faixa .a{background:var(--azul)} .faixa .y{background:var(--amarelo)} .faixa .b{background:var(--branco)}
+
+  /* topo */
+  header{background:var(--preto);color:var(--branco);position:sticky;top:0;z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Archivo Black';font-size:1.35rem;letter-spacing:.02em}
+  .logo .gota{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:conic-gradient(var(--vermelho) 0 33%,var(--azul) 0 66%,var(--amarelo) 0);border:3px solid var(--branco)}
+  .logo b{color:var(--amarelo)}
+  .nav-links{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+  .nav-links a{opacity:.85}
+  .nav-links a:hover{opacity:1;color:var(--amarelo)}
+  .btn-zap-top{background:var(--vermelho);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.92rem;white-space:nowrap}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{background:var(--preto);color:var(--branco);position:relative;overflow:hidden;padding:64px 0 0}
+  .hero .wrap{position:relative;z-index:2}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+  .selo i{width:8px;height:8px;border-radius:50%;background:var(--amarelo);display:inline-block}
+  .hero h1{font-size:clamp(3rem,10vw,7.2rem);margin:22px 0 10px;text-transform:uppercase}
+  .hero h1 .r{color:var(--vermelho)} .hero h1 .z{color:var(--azul)} .hero h1 .y{color:var(--amarelo)}
+  .hero p.sub{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:620px;opacity:.88}
+
+  /* ações principais */
+  .acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 0;position:relative;z-index:3}
+  .acao{background:var(--branco);color:var(--preto);border-radius:var(--raio);padding:20px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;border-bottom:6px solid var(--c)}
+  .acao:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .acao .ic{width:46px;height:46px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:var(--branco)}
+  .acao .ic svg{width:24px;height:24px}
+  .acao strong{font-size:1.05rem}
+  .acao small{color:var(--cinza);font-size:.86rem}
+  @media(max-width:860px){.acoes{grid-template-columns:repeat(2,1fr)}}
+
+  /* tinta escorrendo */
+  .escorre{display:block;width:100%;height:90px;margin-top:-30px;position:relative;z-index:1}
+
+  section{padding:84px 0}
+  .tag{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho);margin-bottom:10px}
+  .titulo{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
+  .lead{color:var(--cinza);max-width:620px;font-size:1.05rem}
+
+  /* serviços */
+  .servicos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .serv{background:var(--branco);border-radius:var(--raio);padding:32px 28px;position:relative;overflow:hidden;border:2px solid var(--preto);box-shadow:6px 6px 0 var(--preto);transition:transform .2s,box-shadow .2s}
+  .serv:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--c)}
+  .serv .num{font-family:'Archivo Black';font-size:3.6rem;color:var(--c);line-height:1;opacity:.95}
+  .serv h3{font-size:1.5rem;margin:18px 0 10px}
+  .serv p{color:var(--cinza)}
+  .serv .barra{position:absolute;top:0;left:0;right:0;height:10px;background:var(--c)}
+  .serv a{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:700;border-bottom:3px solid var(--c);padding-bottom:2px}
+  @media(max-width:860px){.servicos-grid{grid-template-columns:1fr}}
+
+  /* cores */
+  .cores{background:var(--preto);color:var(--branco)}
+  .cores .lead{color:rgba(255,255,255,.75)}
+  .paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+  .lata{border-radius:14px;aspect-ratio:3/4;position:relative;display:flex;align-items:flex-end;padding:14px;font-weight:700;font-size:.9rem;border:2px solid rgba(255,255,255,.15)}
+  .lata::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:44%;height:6px;border-radius:6px;background:rgba(0,0,0,.25)}
+  @media(max-width:700px){.paleta{grid-template-columns:repeat(3,1fr)}.lata{aspect-ratio:1}}
+
+  /* horário + local */
+  .info-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:44px}
+  .card{background:var(--branco);border-radius:var(--raio);padding:30px;border:2px solid var(--preto)}
+  .card h3{font-size:1.4rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .card h3 .pt{width:14px;height:14px;border-radius:50%;background:var(--c)}
+  .hora{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed #d6d2c8;font-weight:500}
+  .hora:last-of-type{border-bottom:none}
+  .hora span:last-child{font-weight:700}
+  .hora.fechado span:last-child{color:var(--vermelho)}
+  .aberto{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.88rem;background:#eee}
+  .aberto i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
+  .aberto.on{background:#e3f7e8;color:#137a32}.aberto.on i{background:#1fbf4a}
+  .aberto.off{background:#fde8e8;color:#b31b1b}.aberto.off i{background:var(--vermelho)}
+  .mapa{border-radius:14px;overflow:hidden;border:2px solid var(--preto);height:260px;margin:4px 0 18px}
+  .mapa iframe{width:100%;height:100%;border:0;display:block}
+  .end{font-weight:600;margin-bottom:16px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid var(--preto);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.preto{background:var(--preto);color:var(--branco)}
+  .btn.amarelo{background:var(--amarelo)}
+  .btn.verm{background:var(--vermelho);color:var(--branco);border-color:var(--vermelho)}
+  .btn svg{width:18px;height:18px}
+  @media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+
+  /* cta */
+  .cta{background:var(--amarelo);text-align:center;padding:80px 0;border-top:3px solid var(--preto);border-bottom:3px solid var(--preto)}
+  .cta h2{font-size:clamp(2rem,6vw,3.8rem);margin-bottom:14px}
+  .cta p{font-size:1.1rem;margin-bottom:28px;font-weight:500}
+  .cta .btn{font-size:1.1rem;padding:17px 30px}
+
+  footer{background:var(--preto);color:rgba(255,255,255,.75);padding:44px 0 90px;font-size:.92rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+  footer .logo{color:var(--branco);margin-bottom:10px}
+  footer a:hover{color:var(--amarelo)}
+  .foot-links{display:flex;flex-direction:column;gap:6px}
+
+  /* botão flutuante */
+  .zap-float{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+  .zap-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.vis{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.zap-float{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa"><span class="v"></span><span class="a"></span><span class="y"></span><span class="b"></span></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><span class="gota"></span>TATU <b>TINTAS</b></a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#horario">Horário</a>
+      <a href="#local">Como chegar</a>
+    </nav>
+    <a class="btn-zap-top" href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tatu%20Tintas%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="selo"><i></i>Vila Progresso · Zona Leste de SP</span>
+    <h1><span class="r">Tatu</span> <span class="y">Tintas</span></h1>
+    <p class="sub">Sua loja de tintas na Zona Leste. Tinta para o carro, para a casa e para a indústria, com atendimento de quem entende de cor.</p>
+
+    <div class="acoes">
+      <a class="acao" style="--c:#25d366" href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tatu%20Tintas%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></span>
+        <strong>WhatsApp</strong><small>(11) 93409-6880</small>
+      </a>
+      <a class="acao" style="--c:#e32222" href="https://www.instagram.com/tatutintas" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <strong>Instagram</strong><small>@tatutintas</small>
+      </a>
+      <a class="acao" style="--c:#ffc812" href="https://maps.app.goo.gl/BXj5LtttPgWCGZi38" target="_blank" rel="noopener">
+        <span class="ic" style="color:#0d0d0d"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9Z"/></svg></span>
+        <strong>Avaliações</strong><small>Veja e avalie no Google</small>
+      </a>
+      <a class="acao" style="--c:#1d4fd8" href="https://maps.app.goo.gl/BXj5LtttPgWCGZi38" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
+        <strong>Como chegar</strong><small>Rua Criúva, 902</small>
+      </a>
+    </div>
+  </div>
+  <svg class="escorre" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0d0d0d" d="M0 0h1440v30c-40 0-50 40-80 40s-30-40-70-40-60 52-95 52-35-52-80-52-50 22-90 22-40-22-90-22-55 58-95 58-40-58-85-58-45 30-90 30-50-30-95-30-50 46-90 46-45-46-90-46-50 26-95 26-45-26-90-26-50 50-90 50-40-50-80-50-45 20-75 20S40 30 0 30Z"/>
+  </svg>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <span class="tag reveal">O que fazemos</span>
+    <h2 class="titulo reveal">Tinta certa para cada trabalho</h2>
+    <p class="lead reveal">Do retoque no carro à fachada da sua casa ou ao galpão da sua empresa. Chame no WhatsApp e peça seu orçamento.</p>
+
+    <div class="servicos-grid">
+      <div class="serv reveal" style="--c:#e32222">
+        <span class="barra"></span>
+        <div class="num">01</div>
+        <h3>Pintura automotiva</h3>
+        <p>Tintas e produtos para a pintura do seu carro, do reparo ao acabamento.</p>
+        <a href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20pintura%20automotiva." target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+      <div class="serv reveal" style="--c:#1d4fd8">
+        <span class="barra"></span>
+        <div class="num">02</div>
+        <h3>Pintura residencial</h3>
+        <p>Cores e tintas para paredes, portões e fachadas, por dentro e por fora.</p>
+        <a href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20pintura%20residencial." target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+      <div class="serv reveal" style="--c:#ffc812">
+        <span class="barra"></span>
+        <div class="num">03</div>
+        <h3>Pinturas industriais</h3>
+        <p>Tintas para estruturas, máquinas, pisos e ambientes de trabalho.</p>
+        <a href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20pintura%20industrial." target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cores">
+  <div class="wrap">
+    <span class="tag reveal" style="color:var(--amarelo)">Cor é com a gente</span>
+    <h2 class="titulo reveal">Qual é a cor do seu projeto?</h2>
+    <p class="lead reveal">Mande a cor que você quer pelo WhatsApp e a gente te ajuda a achar a tinta certa.</p>
+    <div class="paleta">
+      <div class="lata reveal" style="background:#e32222;color:#fff">Vermelho</div>
+      <div class="lata reveal" style="background:#1d4fd8;color:#fff">Azul</div>
+      <div class="lata reveal" style="background:#ffc812;color:#0d0d0d">Amarelo</div>
+      <div class="lata reveal" style="background:#ffffff;color:#0d0d0d">Branco</div>
+      <div class="lata reveal" style="background:#1c1c1c;color:#fff">Preto</div>
+    </div>
+  </div>
+</section>
+
+<section id="horario">
+  <div class="wrap">
+    <span class="tag reveal">Visite a loja</span>
+    <h2 class="titulo reveal">Horário e localização</h2>
+
+    <div class="info-grid">
+      <div class="card reveal" style="--c:#ffc812">
+        <h3><span class="pt"></span>Horário</h3>
+        <div class="hora"><span>Segunda a sexta</span><span>08h às 18h</span></div>
+        <div class="hora"><span>Sábado</span><span>08h às 13h</span></div>
+        <div class="hora fechado"><span>Domingo</span><span>Fechado</span></div>
+        <span class="aberto" id="status"><i></i><span>Verificando…</span></span>
+      </div>
+
+      <div class="card reveal" id="local" style="--c:#1d4fd8">
+        <h3><span class="pt"></span>Onde estamos</h3>
+        <div class="mapa">
+          <iframe title="Mapa da Tatu Tintas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Rua+Cri%C3%BAva,+902+-+Vila+Progresso,+S%C3%A3o+Paulo+-+SP&output=embed"></iframe>
+        </div>
+        <p class="end">Rua Criúva, 902 – Vila Progresso (Zona Leste), São Paulo – SP</p>
+        <div class="btns">
+          <a class="btn preto" href="https://maps.app.goo.gl/BXj5LtttPgWCGZi38" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Abrir no Google Maps</a>
+          <a class="btn amarelo" href="https://maps.app.goo.gl/BXj5LtttPgWCGZi38" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9Z"/></svg>Avaliar no Google</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Bora pintar?</h2>
+    <p>Chame a Tatu Tintas no WhatsApp e faça seu orçamento.</p>
+    <a class="btn verm" href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tatu%20Tintas%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">(11) 93409-6880 · Chamar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo"><span class="gota"></span>TATU <b>TINTAS</b></div>
+      <p>Rua Criúva, 902 – Vila Progresso<br>Zona Leste, São Paulo – SP</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://wa.me/5511934096880" target="_blank" rel="noopener">WhatsApp: (11) 93409-6880</a>
+      <a href="https://www.instagram.com/tatutintas" target="_blank" rel="noopener">Instagram: @tatutintas</a>
+      <a href="https://maps.app.goo.gl/BXj5LtttPgWCGZi38" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    <div>
+      <p>Seg a sex: 08h às 18h<br>Sáb: 08h às 13h</p>
+      <p style="margin-top:10px;opacity:.6">© <span id="ano"></span> Tatu Tintas</p>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-float" href="https://wa.me/5511934096880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tatu%20Tintas%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Aberto agora? (horário de Brasília)
+  (function(){
+    const el = document.getElementById('status');
+    const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+    const d = agora.getDay(), m = agora.getHours()*60 + agora.getMinutes();
+    let aberto = false;
+    if (d>=1 && d<=5) aberto = m>=480 && m<1080;
+    else if (d===6) aberto = m>=480 && m<780;
+    el.classList.add(aberto ? 'on' : 'off');
+    el.querySelector('span').textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+  })();
+
+  // Animação ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
